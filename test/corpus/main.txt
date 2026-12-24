@@ -178,3 +178,37 @@ Empty directives
   (content)
   (directive)
 )
+
+===============================
+Comment inside a code directive
+===============================
+
+<% end # .inner-div %>
+<% x = 1 # note -%>
+<%= y # 50% done _%>
+<% # whole line %>
+<% "a # b" + 'c # d' + "#{e}" %>
+
+---
+
+(template
+  (content)
+  (directive
+    (code
+      (comment)))
+  (content)
+  (directive
+    (code
+      (comment)))
+  (content)
+  (output_directive
+    (code
+      (comment)))
+  (content)
+  (directive
+    (code
+      (comment)))
+  (content)
+  (directive
+    (code))
+  (content))

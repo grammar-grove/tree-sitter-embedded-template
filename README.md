@@ -1,24 +1,43 @@
 # tree-sitter-embedded-template
 
-[![CI][ci]](https://github.com/tree-sitter/tree-sitter-embedded-template/actions/workflows/ci.yml)
-[![discord][discord]](https://discord.gg/w7nTvsVJhm)
-[![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
-[![crates][crates]](https://crates.io/crates/tree-sitter-embedded-template)
-[![npm][npm]](https://www.npmjs.com/package/tree-sitter-embedded-template)
-[![pypi][pypi]](https://pypi.org/project/tree-sitter-embedded-template)
+[![CI](https://github.com/grammar-grove/tree-sitter-embedded-template/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-embedded-template/actions/workflows/ci.yml)
 
-A [tree-sitter](https://github.com/tree-sitter/tree-sitter) parser for templating languages like [ERB](https://ruby-doc.org/stdlib-2.5.1/libdoc/erb/rdoc/ERB.html) and [EJS](http://ejs.co), in which scripting code can be embedded within text content using the delimiters `<%` and `%>`.
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for embedded templates (ERB, EJS, etlua), maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-References
+## Origin
 
-- [ERB Documentation](https://ruby-doc.org/stdlib-2.5.1/libdoc/erb/rdoc/ERB.html)
-- [EJS Documentation](http://ejs.co/#docs)
-- [ETLua Documentation](https://github.com/leafo/etlua)
-- [ETA Documentation](https://eta.js.org/docs)
+Forked from [tree-sitter/tree-sitter-embedded-template](https://github.com/tree-sitter/tree-sitter-embedded-template) and detached from its fork network. Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-[ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter/tree-sitter-embedded-template/ci.yml?logo=github&label=CI
-[discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
-[matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
-[npm]: https://img.shields.io/npm/v/tree-sitter-embedded-template?logo=npm
-[crates]: https://img.shields.io/crates/v/tree-sitter-embedded-template?logo=rust
-[pypi]: https://img.shields.io/pypi/v/tree-sitter-embedded-template?logo=pypi&logoColor=ffd242
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Known limitations
+
+- Only `#` comments inside a code directive are told apart from code. A JavaScript `//` comment is part of `code`, and
+  in a combined injection it can run on into the next directive.
+- A `#` followed by a space outside a single-line string (a multi-line string, a regex, Lua's length operator) is
+  also read as a comment.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained.

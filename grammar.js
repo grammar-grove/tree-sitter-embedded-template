@@ -8,45 +8,44 @@
 // @ts-check
 
 module.exports = grammar({
-  name: 'embedded_template',
+  name: "embedded_template",
 
-  extras: _ => [],
+  extras: (_) => [],
 
   rules: {
-    template: $ => repeat(choice(
-      $.directive,
-      $.output_directive,
-      $.comment_directive,
-      $.graphql_directive,
-      $.content,
-    )),
+    template: ($) =>
+      repeat(choice($.directive, $.output_directive, $.comment_directive, $.graphql_directive, $.content)),
 
-    code: _ => repeat1(choice(/[^%=_-]+|[%=_-]/, '%%>')),
+    // Strings are lexed so that a `#` inside one is not taken for a comment. `%` stays out of them: `%>` closes the
+    // directive even inside a string. An escaped quote is not part of one either, so that an unterminated string is
+    // scanned only as far as the next quote.
+    code: ($) =>
+      repeat1(
+        choice(
+          /[^%=_#"'-]+|[%=_#"'-]/,
+          token(seq('"', /([^"\\\n%]|\\[^\n%"])*/, '"')),
+          token(seq("'", /([^'\\\n%]|\\[^\n%'])*/, "'")),
+          alias($._line_comment, $.comment),
+          "%%>",
+        ),
+      ),
 
-    content: _ => prec.right(repeat1(choice(/[^<]+|</, '<%%'))),
+    // A `# ` comment is its own node so that injections, which skip child nodes, do not see it: in a combined
+    // injection it would otherwise run on into the following directives. A trailing `-`, `_` or `=` is left for the
+    // closing delimiter.
+    _line_comment: (_) => token(seq(/#[ \t]/, /([^\n%=_-]|[=_-]+[^\n%=_-]|%[^>%\n=_-])*/)),
 
-    directive: $ => seq(
-      choice('<%', '<%_', '<%|', '<%~'),
-      optional($.code),
-      choice('%>', '-%>', '_%>'),
-    ),
+    _comment_body: (_) => repeat1(choice(/[^%=_-]+|[%=_-]/, "%%>")),
 
-    output_directive: $ => seq(
-      choice('<%=', '<%==', '<%|=', '<%|==', '<%-', 'xyz'),
-      optional($.code),
-      choice('%>', '-%>', '=%>', '_%>'),
-    ),
+    content: (_) => prec.right(repeat1(choice(/[^<]+|</, "<%%"))),
 
-    comment_directive: $ => seq(
-      '<%#',
-      optional(alias($.code, $.comment)),
-      '%>',
-    ),
+    directive: ($) => seq(choice("<%", "<%_", "<%|", "<%~"), optional($.code), choice("%>", "-%>", "_%>")),
 
-    graphql_directive: $ => seq(
-      '<%graphql',
-      optional($.code),
-      '%>',
-    ),
+    output_directive: ($) =>
+      seq(choice("<%=", "<%==", "<%|=", "<%|==", "<%-", "xyz"), optional($.code), choice("%>", "-%>", "=%>", "_%>")),
+
+    comment_directive: ($) => seq("<%#", optional(alias($._comment_body, $.comment)), "%>"),
+
+    graphql_directive: ($) => seq("<%graphql", optional($.code), "%>"),
   },
 });
