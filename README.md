@@ -18,10 +18,14 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-- Only `#` comments inside a code directive are told apart from code. A JavaScript `//` comment is part of `code`, and
-  in a combined injection it can run on into the next directive.
+The grammar serves Ruby, JavaScript and Lua and cannot tell which language a directive holds, so it reads only as much
+of the code as all three allow.
+
+- Only a `#` followed by a space or a tab starts a comment node inside a code directive: `#{` interpolates in Ruby and
+  `#t` is a length in Lua. A JavaScript `//` comment is part of `code`, since `//` divides in Lua, and in a combined
+  injection it can run on into the next directive.
 - A `#` followed by a space outside a single-line string (a multi-line string, a regex, Lua's length operator) is
-  also read as a comment.
+  also read as a comment. Strings are not followed across lines: an apostrophe in a `//` comment would open one.
 
 ## Develop
 
