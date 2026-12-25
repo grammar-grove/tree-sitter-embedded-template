@@ -212,3 +212,33 @@ Comment inside a code directive
   (directive
     (code))
   (content))
+
+===============================
+Percent sign inside a string
+===============================
+<%= "%.2f" % x + "# items" %>
+<%= link_to "100%", '# top' %>
+<%= t("# %{count}", count: 1) %>
+
+---
+
+(template
+  (output_directive
+    (code))
+  (content)
+  (output_directive
+    (code))
+  (content)
+  (output_directive
+    (code))
+  (content))
+
+===============================
+Text that is not a delimiter
+===============================
+xyz<p>
+
+---
+
+(template
+  (content))

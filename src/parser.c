@@ -9,9 +9,9 @@
 #define LANGUAGE_VERSION 15
 #define STATE_COUNT 31
 #define LARGE_STATE_COUNT 4
-#define SYMBOL_COUNT 36
+#define SYMBOL_COUNT 35
 #define ALIAS_COUNT 0
-#define TOKEN_COUNT 25
+#define TOKEN_COUNT 24
 #define EXTERNAL_TOKEN_COUNT 0
 #define FIELD_COUNT 0
 #define MAX_ALIAS_SEQUENCE_LENGTH 3
@@ -40,21 +40,20 @@ enum ts_symbol_identifiers {
   anon_sym_LT_PERCENT_PIPE_EQ = 18,
   anon_sym_LT_PERCENT_PIPE_EQ_EQ = 19,
   anon_sym_LT_PERCENT_DASH = 20,
-  anon_sym_xyz = 21,
-  anon_sym_EQ_PERCENT_GT = 22,
-  anon_sym_LT_PERCENT_POUND = 23,
-  anon_sym_LT_PERCENTgraphql = 24,
-  sym_template = 25,
-  sym_code = 26,
-  aux_sym__comment_body = 27,
-  sym_content = 28,
-  sym_directive = 29,
-  sym_output_directive = 30,
-  sym_comment_directive = 31,
-  sym_graphql_directive = 32,
-  aux_sym_template_repeat1 = 33,
-  aux_sym_code_repeat1 = 34,
-  aux_sym_content_repeat1 = 35,
+  anon_sym_EQ_PERCENT_GT = 21,
+  anon_sym_LT_PERCENT_POUND = 22,
+  anon_sym_LT_PERCENTgraphql = 23,
+  sym_template = 24,
+  sym_code = 25,
+  aux_sym__comment_body = 26,
+  sym_content = 27,
+  sym_directive = 28,
+  sym_output_directive = 29,
+  sym_comment_directive = 30,
+  sym_graphql_directive = 31,
+  aux_sym_template_repeat1 = 32,
+  aux_sym_code_repeat1 = 33,
+  aux_sym_content_repeat1 = 34,
 };
 
 static const char * const ts_symbol_names[] = {
@@ -79,7 +78,6 @@ static const char * const ts_symbol_names[] = {
   [anon_sym_LT_PERCENT_PIPE_EQ] = "<%|=",
   [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = "<%|==",
   [anon_sym_LT_PERCENT_DASH] = "<%-",
-  [anon_sym_xyz] = "xyz",
   [anon_sym_EQ_PERCENT_GT] = "=%>",
   [anon_sym_LT_PERCENT_POUND] = "<%#",
   [anon_sym_LT_PERCENTgraphql] = "<%graphql",
@@ -118,7 +116,6 @@ static const TSSymbol ts_symbol_map[] = {
   [anon_sym_LT_PERCENT_PIPE_EQ] = anon_sym_LT_PERCENT_PIPE_EQ,
   [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = anon_sym_LT_PERCENT_PIPE_EQ_EQ,
   [anon_sym_LT_PERCENT_DASH] = anon_sym_LT_PERCENT_DASH,
-  [anon_sym_xyz] = anon_sym_xyz,
   [anon_sym_EQ_PERCENT_GT] = anon_sym_EQ_PERCENT_GT,
   [anon_sym_LT_PERCENT_POUND] = anon_sym_LT_PERCENT_POUND,
   [anon_sym_LT_PERCENTgraphql] = anon_sym_LT_PERCENTgraphql,
@@ -217,10 +214,6 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .named = false,
   },
   [anon_sym_LT_PERCENT_DASH] = {
-    .visible = true,
-    .named = false,
-  },
-  [anon_sym_xyz] = {
     .visible = true,
     .named = false,
   },
@@ -335,206 +328,182 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
   eof = lexer->eof(lexer);
   switch (state) {
     case 0:
-      if (eof) ADVANCE(30);
-      ADVANCE_MAP(
-        '"', 1,
-        '#', 24,
-        '%', 5,
-        '\'', 11,
-        '-', 8,
-        '<', 6,
-        '=', 9,
-        '_', 10,
-        'x', 22,
-      );
+      if (eof) ADVANCE(23);
+      if (lookahead == '"') ADVANCE(25);
+      if (lookahead == '#') ADVANCE(31);
+      if (lookahead == '%') ADVANCE(26);
+      if (lookahead == '\'') ADVANCE(27);
+      if (lookahead == '-') ADVANCE(28);
+      if (lookahead == '=') ADVANCE(29);
+      if (lookahead == '_') ADVANCE(30);
+      if (lookahead != 0) ADVANCE(32);
       END_STATE();
     case 1:
-      if (lookahead == '"') ADVANCE(40);
-      if (lookahead == '\\') ADVANCE(27);
-      if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '%') ADVANCE(1);
+      if (lookahead == '"') ADVANCE(25);
+      if (lookahead == '#') ADVANCE(31);
+      if (lookahead == '%') ADVANCE(26);
+      if (lookahead == '\'') ADVANCE(27);
+      if (lookahead == '-') ADVANCE(28);
+      if (lookahead == '=') ADVANCE(24);
+      if (lookahead == '_') ADVANCE(30);
+      if (lookahead != 0) ADVANCE(32);
       END_STATE();
     case 2:
-      if (lookahead == '"') ADVANCE(32);
-      if (lookahead == '#') ADVANCE(38);
-      if (lookahead == '%') ADVANCE(33);
-      if (lookahead == '\'') ADVANCE(37);
-      if (lookahead == '-') ADVANCE(34);
-      if (lookahead == '=') ADVANCE(31);
-      if (lookahead == '_') ADVANCE(36);
-      if (lookahead != 0) ADVANCE(39);
+      if (lookahead == '"') ADVANCE(25);
+      if (lookahead == '#') ADVANCE(31);
+      if (lookahead == '%') ADVANCE(26);
+      if (lookahead == '\'') ADVANCE(27);
+      if (lookahead == '-' ||
+          lookahead == '=' ||
+          lookahead == '_') ADVANCE(24);
+      if (lookahead != 0) ADVANCE(32);
       END_STATE();
     case 3:
-      if (lookahead == '"') ADVANCE(32);
-      if (lookahead == '#') ADVANCE(38);
-      if (lookahead == '%') ADVANCE(33);
-      if (lookahead == '\'') ADVANCE(37);
-      if (lookahead == '-') ADVANCE(34);
-      if (lookahead == '=') ADVANCE(35);
-      if (lookahead == '_') ADVANCE(36);
-      if (lookahead != 0) ADVANCE(39);
+      if (lookahead == '"') ADVANCE(33);
+      if (lookahead == '%') ADVANCE(4);
+      if (lookahead == '\\') ADVANCE(20);
+      if (lookahead != 0 &&
+          lookahead != '\n') ADVANCE(3);
       END_STATE();
     case 4:
-      if (lookahead == '"') ADVANCE(32);
-      if (lookahead == '#') ADVANCE(38);
-      if (lookahead == '%') ADVANCE(33);
-      if (lookahead == '\'') ADVANCE(37);
-      if (lookahead == '-' ||
-          lookahead == '=' ||
-          lookahead == '_') ADVANCE(31);
-      if (lookahead != 0) ADVANCE(39);
+      if (lookahead == '"') ADVANCE(33);
+      if (lookahead == '%') ADVANCE(4);
+      if (lookahead != 0 &&
+          lookahead != '\n' &&
+          lookahead != '>' &&
+          lookahead != '\\') ADVANCE(3);
       END_STATE();
     case 5:
-      if (lookahead == '%') ADVANCE(12);
-      if (lookahead == '>') ADVANCE(56);
+      if (lookahead == '%') ADVANCE(6);
+      if (lookahead == '\'') ADVANCE(34);
+      if (lookahead == '\\') ADVANCE(21);
+      if (lookahead != 0 &&
+          lookahead != '\n') ADVANCE(5);
       END_STATE();
     case 6:
-      if (lookahead == '%') ADVANCE(52);
+      if (lookahead == '%') ADVANCE(6);
+      if (lookahead == '\'') ADVANCE(34);
+      if (lookahead != 0 &&
+          lookahead != '\n' &&
+          lookahead != '>' &&
+          lookahead != '\\') ADVANCE(5);
       END_STATE();
     case 7:
-      if (lookahead == '%') ADVANCE(45);
+      if (lookahead == '%') ADVANCE(38);
       if (lookahead == '-' ||
           lookahead == '=' ||
-          lookahead == '_') ADVANCE(44);
-      if (lookahead != 0) ADVANCE(46);
+          lookahead == '_') ADVANCE(37);
+      if (lookahead != 0) ADVANCE(39);
       END_STATE();
     case 8:
-      if (lookahead == '%') ADVANCE(13);
+      if (lookahead == '>') ADVANCE(35);
       END_STATE();
     case 9:
-      if (lookahead == '%') ADVANCE(14);
+      if (lookahead == '>') ADVANCE(48);
       END_STATE();
     case 10:
-      if (lookahead == '%') ADVANCE(15);
+      if (lookahead == '>') ADVANCE(55);
       END_STATE();
     case 11:
-      if (lookahead == '\'') ADVANCE(41);
-      if (lookahead == '\\') ADVANCE(28);
-      if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '%') ADVANCE(11);
+      if (lookahead == '>') ADVANCE(49);
       END_STATE();
     case 12:
-      if (lookahead == '>') ADVANCE(42);
+      if (lookahead == 'a') ADVANCE(15);
       END_STATE();
     case 13:
-      if (lookahead == '>') ADVANCE(57);
+      if (lookahead == 'h') ADVANCE(16);
       END_STATE();
     case 14:
-      if (lookahead == '>') ADVANCE(66);
+      if (lookahead == 'l') ADVANCE(57);
       END_STATE();
     case 15:
-      if (lookahead == '>') ADVANCE(58);
+      if (lookahead == 'p') ADVANCE(13);
       END_STATE();
     case 16:
-      if (lookahead == 'a') ADVANCE(19);
+      if (lookahead == 'q') ADVANCE(14);
       END_STATE();
     case 17:
-      if (lookahead == 'h') ADVANCE(20);
+      if (lookahead == 'r') ADVANCE(12);
       END_STATE();
     case 18:
-      if (lookahead == 'l') ADVANCE(68);
-      END_STATE();
-    case 19:
-      if (lookahead == 'p') ADVANCE(17);
-      END_STATE();
-    case 20:
-      if (lookahead == 'q') ADVANCE(18);
-      END_STATE();
-    case 21:
-      if (lookahead == 'r') ADVANCE(16);
-      END_STATE();
-    case 22:
-      if (lookahead == 'y') ADVANCE(23);
-      END_STATE();
-    case 23:
-      if (lookahead == 'z') ADVANCE(64);
-      END_STATE();
-    case 24:
-      if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(43);
-      END_STATE();
-    case 25:
       if (lookahead == '-' ||
           lookahead == '=' ||
-          lookahead == '_') ADVANCE(25);
+          lookahead == '_') ADVANCE(18);
       if (lookahead != 0 &&
           lookahead != '\n' &&
-          lookahead != '%') ADVANCE(43);
+          lookahead != '%') ADVANCE(36);
       END_STATE();
-    case 26:
+    case 19:
       if (lookahead != 0 &&
           lookahead != '\n' &&
           lookahead != '%' &&
           lookahead != '-' &&
           lookahead != '=' &&
           lookahead != '>' &&
-          lookahead != '_') ADVANCE(43);
+          lookahead != '_') ADVANCE(36);
       END_STATE();
-    case 27:
+    case 20:
       if (lookahead != 0 &&
           lookahead != '\n' &&
           lookahead != '"' &&
-          lookahead != '%') ADVANCE(1);
+          lookahead != '%') ADVANCE(3);
       END_STATE();
-    case 28:
+    case 21:
       if (lookahead != 0 &&
           lookahead != '\n' &&
           lookahead != '%' &&
-          lookahead != '\'') ADVANCE(11);
+          lookahead != '\'') ADVANCE(5);
+      END_STATE();
+    case 22:
+      if (eof) ADVANCE(23);
+      if (lookahead == '<') ADVANCE(40);
+      if (lookahead != 0) ADVANCE(41);
+      END_STATE();
+    case 23:
+      ACCEPT_TOKEN(ts_builtin_sym_end);
+      END_STATE();
+    case 24:
+      ACCEPT_TOKEN(aux_sym_code_token1);
+      END_STATE();
+    case 25:
+      ACCEPT_TOKEN(aux_sym_code_token1);
+      if (lookahead == '"') ADVANCE(33);
+      if (lookahead == '%') ADVANCE(4);
+      if (lookahead == '\\') ADVANCE(20);
+      if (lookahead != 0 &&
+          lookahead != '\n') ADVANCE(3);
+      END_STATE();
+    case 26:
+      ACCEPT_TOKEN(aux_sym_code_token1);
+      if (lookahead == '%') ADVANCE(8);
+      if (lookahead == '>') ADVANCE(47);
+      END_STATE();
+    case 27:
+      ACCEPT_TOKEN(aux_sym_code_token1);
+      if (lookahead == '%') ADVANCE(6);
+      if (lookahead == '\'') ADVANCE(34);
+      if (lookahead == '\\') ADVANCE(21);
+      if (lookahead != 0 &&
+          lookahead != '\n') ADVANCE(5);
+      END_STATE();
+    case 28:
+      ACCEPT_TOKEN(aux_sym_code_token1);
+      if (lookahead == '%') ADVANCE(9);
       END_STATE();
     case 29:
-      if (eof) ADVANCE(30);
-      if (lookahead == '<') ADVANCE(47);
-      if (lookahead == 'x') ADVANCE(48);
-      if (lookahead != 0) ADVANCE(50);
+      ACCEPT_TOKEN(aux_sym_code_token1);
+      if (lookahead == '%') ADVANCE(10);
       END_STATE();
     case 30:
-      ACCEPT_TOKEN(ts_builtin_sym_end);
+      ACCEPT_TOKEN(aux_sym_code_token1);
+      if (lookahead == '%') ADVANCE(11);
       END_STATE();
     case 31:
       ACCEPT_TOKEN(aux_sym_code_token1);
+      if (lookahead == '\t' ||
+          lookahead == ' ') ADVANCE(36);
       END_STATE();
     case 32:
-      ACCEPT_TOKEN(aux_sym_code_token1);
-      if (lookahead == '"') ADVANCE(40);
-      if (lookahead == '\\') ADVANCE(27);
-      if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '%') ADVANCE(1);
-      END_STATE();
-    case 33:
-      ACCEPT_TOKEN(aux_sym_code_token1);
-      if (lookahead == '%') ADVANCE(12);
-      if (lookahead == '>') ADVANCE(56);
-      END_STATE();
-    case 34:
-      ACCEPT_TOKEN(aux_sym_code_token1);
-      if (lookahead == '%') ADVANCE(13);
-      END_STATE();
-    case 35:
-      ACCEPT_TOKEN(aux_sym_code_token1);
-      if (lookahead == '%') ADVANCE(14);
-      END_STATE();
-    case 36:
-      ACCEPT_TOKEN(aux_sym_code_token1);
-      if (lookahead == '%') ADVANCE(15);
-      END_STATE();
-    case 37:
-      ACCEPT_TOKEN(aux_sym_code_token1);
-      if (lookahead == '\'') ADVANCE(41);
-      if (lookahead == '\\') ADVANCE(28);
-      if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '%') ADVANCE(11);
-      END_STATE();
-    case 38:
-      ACCEPT_TOKEN(aux_sym_code_token1);
-      if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(43);
-      END_STATE();
-    case 39:
       ACCEPT_TOKEN(aux_sym_code_token1);
       if (lookahead != 0 &&
           lookahead != '"' &&
@@ -543,130 +512,110 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead != '\'' &&
           lookahead != '-' &&
           lookahead != '=' &&
-          lookahead != '_') ADVANCE(39);
+          lookahead != '_') ADVANCE(32);
       END_STATE();
-    case 40:
+    case 33:
       ACCEPT_TOKEN(aux_sym_code_token2);
       END_STATE();
-    case 41:
+    case 34:
       ACCEPT_TOKEN(aux_sym_code_token3);
       END_STATE();
-    case 42:
+    case 35:
       ACCEPT_TOKEN(anon_sym_PERCENT_PERCENT_GT);
       END_STATE();
-    case 43:
+    case 36:
       ACCEPT_TOKEN(sym__line_comment);
-      if (lookahead == '%') ADVANCE(26);
+      if (lookahead == '%') ADVANCE(19);
       if (lookahead == '-' ||
           lookahead == '=' ||
-          lookahead == '_') ADVANCE(25);
+          lookahead == '_') ADVANCE(18);
       if (lookahead != 0 &&
-          lookahead != '\n') ADVANCE(43);
+          lookahead != '\n') ADVANCE(36);
       END_STATE();
-    case 44:
+    case 37:
       ACCEPT_TOKEN(aux_sym__comment_body_token1);
       END_STATE();
-    case 45:
+    case 38:
       ACCEPT_TOKEN(aux_sym__comment_body_token1);
-      if (lookahead == '%') ADVANCE(12);
-      if (lookahead == '>') ADVANCE(56);
+      if (lookahead == '%') ADVANCE(8);
+      if (lookahead == '>') ADVANCE(47);
       END_STATE();
-    case 46:
+    case 39:
       ACCEPT_TOKEN(aux_sym__comment_body_token1);
       if (lookahead != 0 &&
           lookahead != '%' &&
           lookahead != '-' &&
           lookahead != '=' &&
-          lookahead != '_') ADVANCE(46);
+          lookahead != '_') ADVANCE(39);
       END_STATE();
-    case 47:
+    case 40:
       ACCEPT_TOKEN(aux_sym_content_token1);
-      if (lookahead == '%') ADVANCE(52);
+      if (lookahead == '%') ADVANCE(43);
       END_STATE();
-    case 48:
-      ACCEPT_TOKEN(aux_sym_content_token1);
-      if (lookahead == 'y') ADVANCE(49);
-      if (lookahead != 0 &&
-          lookahead != '<') ADVANCE(50);
-      END_STATE();
-    case 49:
-      ACCEPT_TOKEN(aux_sym_content_token1);
-      if (lookahead == 'z') ADVANCE(65);
-      if (lookahead != 0 &&
-          lookahead != '<') ADVANCE(50);
-      END_STATE();
-    case 50:
+    case 41:
       ACCEPT_TOKEN(aux_sym_content_token1);
       if (lookahead != 0 &&
-          lookahead != '<') ADVANCE(50);
+          lookahead != '<') ADVANCE(41);
       END_STATE();
-    case 51:
+    case 42:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_PERCENT);
       END_STATE();
-    case 52:
+    case 43:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT);
       ADVANCE_MAP(
-        '#', 67,
-        '%', 51,
-        '-', 63,
-        '=', 59,
-        '_', 53,
-        'g', 21,
-        '|', 54,
-        '~', 55,
+        '#', 56,
+        '%', 42,
+        '-', 54,
+        '=', 50,
+        '_', 44,
+        'g', 17,
+        '|', 45,
+        '~', 46,
       );
       END_STATE();
-    case 53:
+    case 44:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_);
       END_STATE();
-    case 54:
+    case 45:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_PIPE);
-      if (lookahead == '=') ADVANCE(61);
+      if (lookahead == '=') ADVANCE(52);
       END_STATE();
-    case 55:
+    case 46:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_TILDE);
       END_STATE();
-    case 56:
+    case 47:
       ACCEPT_TOKEN(anon_sym_PERCENT_GT);
       END_STATE();
-    case 57:
+    case 48:
       ACCEPT_TOKEN(anon_sym_DASH_PERCENT_GT);
       END_STATE();
-    case 58:
+    case 49:
       ACCEPT_TOKEN(anon_sym__PERCENT_GT);
       END_STATE();
-    case 59:
+    case 50:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_EQ);
-      if (lookahead == '=') ADVANCE(60);
+      if (lookahead == '=') ADVANCE(51);
       END_STATE();
-    case 60:
+    case 51:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_EQ_EQ);
       END_STATE();
-    case 61:
+    case 52:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_PIPE_EQ);
-      if (lookahead == '=') ADVANCE(62);
+      if (lookahead == '=') ADVANCE(53);
       END_STATE();
-    case 62:
+    case 53:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_PIPE_EQ_EQ);
       END_STATE();
-    case 63:
+    case 54:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_DASH);
       END_STATE();
-    case 64:
-      ACCEPT_TOKEN(anon_sym_xyz);
-      END_STATE();
-    case 65:
-      ACCEPT_TOKEN(anon_sym_xyz);
-      if (lookahead != 0 &&
-          lookahead != '<') ADVANCE(50);
-      END_STATE();
-    case 66:
+    case 55:
       ACCEPT_TOKEN(anon_sym_EQ_PERCENT_GT);
       END_STATE();
-    case 67:
+    case 56:
       ACCEPT_TOKEN(anon_sym_LT_PERCENT_POUND);
       END_STATE();
-    case 68:
+    case 57:
       ACCEPT_TOKEN(anon_sym_LT_PERCENTgraphql);
       END_STATE();
     default:
@@ -676,28 +625,28 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
 
 static const TSLexerMode ts_lex_modes[STATE_COUNT] = {
   [0] = {.lex_state = 0},
-  [1] = {.lex_state = 29},
-  [2] = {.lex_state = 29},
-  [3] = {.lex_state = 29},
-  [4] = {.lex_state = 29},
-  [5] = {.lex_state = 29},
-  [6] = {.lex_state = 29},
-  [7] = {.lex_state = 29},
-  [8] = {.lex_state = 29},
-  [9] = {.lex_state = 29},
-  [10] = {.lex_state = 29},
-  [11] = {.lex_state = 29},
-  [12] = {.lex_state = 29},
-  [13] = {.lex_state = 29},
-  [14] = {.lex_state = 3},
-  [15] = {.lex_state = 2},
-  [16] = {.lex_state = 3},
-  [17] = {.lex_state = 3},
-  [18] = {.lex_state = 2},
-  [19] = {.lex_state = 2},
-  [20] = {.lex_state = 4},
-  [21] = {.lex_state = 4},
-  [22] = {.lex_state = 4},
+  [1] = {.lex_state = 22},
+  [2] = {.lex_state = 22},
+  [3] = {.lex_state = 22},
+  [4] = {.lex_state = 22},
+  [5] = {.lex_state = 22},
+  [6] = {.lex_state = 22},
+  [7] = {.lex_state = 22},
+  [8] = {.lex_state = 22},
+  [9] = {.lex_state = 22},
+  [10] = {.lex_state = 22},
+  [11] = {.lex_state = 22},
+  [12] = {.lex_state = 22},
+  [13] = {.lex_state = 22},
+  [14] = {.lex_state = 0},
+  [15] = {.lex_state = 1},
+  [16] = {.lex_state = 0},
+  [17] = {.lex_state = 0},
+  [18] = {.lex_state = 1},
+  [19] = {.lex_state = 1},
+  [20] = {.lex_state = 2},
+  [21] = {.lex_state = 2},
+  [22] = {.lex_state = 2},
   [23] = {.lex_state = 7},
   [24] = {.lex_state = 0},
   [25] = {.lex_state = 7},
@@ -711,27 +660,15 @@ static const TSLexerMode ts_lex_modes[STATE_COUNT] = {
 static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
   [STATE(0)] = {
     [ts_builtin_sym_end] = ACTIONS(1),
+    [aux_sym_code_token1] = ACTIONS(1),
     [aux_sym_code_token2] = ACTIONS(1),
     [aux_sym_code_token3] = ACTIONS(1),
     [anon_sym_PERCENT_PERCENT_GT] = ACTIONS(1),
     [sym__line_comment] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_PERCENT] = ACTIONS(1),
-    [anon_sym_LT_PERCENT] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_PIPE] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(1),
     [anon_sym_PERCENT_GT] = ACTIONS(1),
     [anon_sym_DASH_PERCENT_GT] = ACTIONS(1),
     [anon_sym__PERCENT_GT] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_EQ] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_DASH] = ACTIONS(1),
-    [anon_sym_xyz] = ACTIONS(1),
     [anon_sym_EQ_PERCENT_GT] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_POUND] = ACTIONS(1),
-    [anon_sym_LT_PERCENTgraphql] = ACTIONS(1),
   },
   [STATE(1)] = {
     [sym_template] = STATE(29),
@@ -754,7 +691,6 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(13),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(15),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(15),
-    [anon_sym_xyz] = ACTIONS(13),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(17),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(19),
   },
@@ -778,7 +714,6 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(13),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(15),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(15),
-    [anon_sym_xyz] = ACTIONS(13),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(17),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(19),
   },
@@ -802,7 +737,6 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(37),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(40),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(40),
-    [anon_sym_xyz] = ACTIONS(37),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(43),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(46),
   },
@@ -816,12 +750,11 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_PERCENT,
     STATE(5), 1,
       aux_sym_content_repeat1,
-    ACTIONS(55), 5,
+    ACTIONS(55), 4,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(49), 8,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_,
@@ -831,19 +764,18 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [27] = 5,
+  [26] = 5,
     ACTIONS(59), 1,
       aux_sym_content_token1,
     ACTIONS(62), 1,
       anon_sym_LT_PERCENT_PERCENT,
     STATE(5), 1,
       aux_sym_content_repeat1,
-    ACTIONS(65), 5,
+    ACTIONS(65), 4,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(57), 8,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_,
@@ -853,14 +785,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [54] = 2,
-    ACTIONS(69), 6,
+  [52] = 2,
+    ACTIONS(69), 5,
       aux_sym_content_token1,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(67), 9,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_PERCENT,
@@ -871,14 +802,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [74] = 2,
-    ACTIONS(73), 6,
+  [71] = 2,
+    ACTIONS(73), 5,
       aux_sym_content_token1,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(71), 9,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_PERCENT,
@@ -889,14 +819,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [94] = 2,
-    ACTIONS(77), 6,
+  [90] = 2,
+    ACTIONS(77), 5,
       aux_sym_content_token1,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(75), 9,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_PERCENT,
@@ -907,14 +836,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [114] = 2,
-    ACTIONS(81), 6,
+  [109] = 2,
+    ACTIONS(81), 5,
       aux_sym_content_token1,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(79), 9,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_PERCENT,
@@ -925,14 +853,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [134] = 2,
-    ACTIONS(85), 6,
+  [128] = 2,
+    ACTIONS(85), 5,
       aux_sym_content_token1,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(83), 9,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_PERCENT,
@@ -943,14 +870,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [154] = 2,
-    ACTIONS(89), 6,
+  [147] = 2,
+    ACTIONS(89), 5,
       aux_sym_content_token1,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(87), 9,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_PERCENT,
@@ -961,14 +887,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [174] = 2,
-    ACTIONS(93), 6,
+  [166] = 2,
+    ACTIONS(93), 5,
       aux_sym_content_token1,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(91), 9,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_PERCENT,
@@ -979,14 +904,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [194] = 2,
-    ACTIONS(97), 6,
+  [185] = 2,
+    ACTIONS(97), 5,
       aux_sym_content_token1,
       anon_sym_LT_PERCENT,
       anon_sym_LT_PERCENT_PIPE,
       anon_sym_LT_PERCENT_EQ,
       anon_sym_LT_PERCENT_PIPE_EQ,
-      anon_sym_xyz,
     ACTIONS(95), 9,
       ts_builtin_sym_end,
       anon_sym_LT_PERCENT_PERCENT,
@@ -997,7 +921,7 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LT_PERCENT_DASH,
       anon_sym_LT_PERCENT_POUND,
       anon_sym_LT_PERCENTgraphql,
-  [214] = 5,
+  [204] = 5,
     ACTIONS(99), 1,
       aux_sym_code_token1,
     STATE(16), 1,
@@ -1014,7 +938,7 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_DASH_PERCENT_GT,
       anon_sym__PERCENT_GT,
       anon_sym_EQ_PERCENT_GT,
-  [236] = 5,
+  [226] = 5,
     ACTIONS(105), 1,
       aux_sym_code_token1,
     STATE(18), 1,
@@ -1030,7 +954,7 @@ static const uint16_t ts_small_parse_table[] = {
       aux_sym_code_token3,
       anon_sym_PERCENT_PERCENT_GT,
       sym__line_comment,
-  [257] = 4,
+  [247] = 4,
     ACTIONS(111), 1,
       aux_sym_code_token1,
     STATE(17), 1,
@@ -1045,7 +969,7 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_DASH_PERCENT_GT,
       anon_sym__PERCENT_GT,
       anon_sym_EQ_PERCENT_GT,
-  [276] = 4,
+  [266] = 4,
     ACTIONS(117), 1,
       aux_sym_code_token1,
     STATE(17), 1,
@@ -1060,7 +984,7 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_DASH_PERCENT_GT,
       anon_sym__PERCENT_GT,
       anon_sym_EQ_PERCENT_GT,
-  [295] = 4,
+  [285] = 4,
     ACTIONS(125), 1,
       aux_sym_code_token1,
     STATE(19), 1,
@@ -1074,7 +998,7 @@ static const uint16_t ts_small_parse_table[] = {
       aux_sym_code_token3,
       anon_sym_PERCENT_PERCENT_GT,
       sym__line_comment,
-  [313] = 4,
+  [303] = 4,
     ACTIONS(129), 1,
       aux_sym_code_token1,
     STATE(19), 1,
@@ -1088,7 +1012,7 @@ static const uint16_t ts_small_parse_table[] = {
       aux_sym_code_token3,
       anon_sym_PERCENT_PERCENT_GT,
       sym__line_comment,
-  [331] = 5,
+  [321] = 5,
     ACTIONS(135), 1,
       aux_sym_code_token1,
     ACTIONS(139), 1,
@@ -1102,7 +1026,7 @@ static const uint16_t ts_small_parse_table[] = {
       aux_sym_code_token3,
       anon_sym_PERCENT_PERCENT_GT,
       sym__line_comment,
-  [350] = 4,
+  [340] = 4,
     ACTIONS(115), 1,
       anon_sym_PERCENT_GT,
     ACTIONS(141), 1,
@@ -1114,7 +1038,7 @@ static const uint16_t ts_small_parse_table[] = {
       aux_sym_code_token3,
       anon_sym_PERCENT_PERCENT_GT,
       sym__line_comment,
-  [366] = 4,
+  [356] = 4,
     ACTIONS(123), 1,
       anon_sym_PERCENT_GT,
     ACTIONS(145), 1,
@@ -1126,7 +1050,7 @@ static const uint16_t ts_small_parse_table[] = {
       aux_sym_code_token3,
       anon_sym_PERCENT_PERCENT_GT,
       sym__line_comment,
-  [382] = 4,
+  [372] = 4,
     ACTIONS(151), 1,
       anon_sym_PERCENT_PERCENT_GT,
     ACTIONS(153), 1,
@@ -1135,13 +1059,13 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_PERCENT_GT,
     STATE(26), 1,
       aux_sym__comment_body,
-  [395] = 1,
+  [385] = 1,
     ACTIONS(157), 4,
       anon_sym_PERCENT_GT,
       anon_sym_DASH_PERCENT_GT,
       anon_sym__PERCENT_GT,
       anon_sym_EQ_PERCENT_GT,
-  [402] = 4,
+  [392] = 4,
     ACTIONS(159), 1,
       anon_sym_PERCENT_PERCENT_GT,
     ACTIONS(162), 1,
@@ -1150,7 +1074,7 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_PERCENT_GT,
     STATE(25), 1,
       aux_sym__comment_body,
-  [415] = 4,
+  [405] = 4,
     ACTIONS(151), 1,
       anon_sym_PERCENT_PERCENT_GT,
     ACTIONS(153), 1,
@@ -1159,53 +1083,53 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_PERCENT_GT,
     STATE(25), 1,
       aux_sym__comment_body,
-  [428] = 1,
+  [418] = 1,
     ACTIONS(169), 3,
       anon_sym_PERCENT_GT,
       anon_sym_DASH_PERCENT_GT,
       anon_sym__PERCENT_GT,
-  [434] = 2,
+  [424] = 2,
     ACTIONS(173), 1,
       aux_sym__comment_body_token1,
     ACTIONS(171), 2,
       anon_sym_PERCENT_PERCENT_GT,
       anon_sym_PERCENT_GT,
-  [442] = 1,
+  [432] = 1,
     ACTIONS(175), 1,
       ts_builtin_sym_end,
-  [446] = 1,
+  [436] = 1,
     ACTIONS(177), 1,
       anon_sym_PERCENT_GT,
 };
 
 static const uint32_t ts_small_parse_table_map[] = {
   [SMALL_STATE(4)] = 0,
-  [SMALL_STATE(5)] = 27,
-  [SMALL_STATE(6)] = 54,
-  [SMALL_STATE(7)] = 74,
-  [SMALL_STATE(8)] = 94,
-  [SMALL_STATE(9)] = 114,
-  [SMALL_STATE(10)] = 134,
-  [SMALL_STATE(11)] = 154,
-  [SMALL_STATE(12)] = 174,
-  [SMALL_STATE(13)] = 194,
-  [SMALL_STATE(14)] = 214,
-  [SMALL_STATE(15)] = 236,
-  [SMALL_STATE(16)] = 257,
-  [SMALL_STATE(17)] = 276,
-  [SMALL_STATE(18)] = 295,
-  [SMALL_STATE(19)] = 313,
-  [SMALL_STATE(20)] = 331,
-  [SMALL_STATE(21)] = 350,
-  [SMALL_STATE(22)] = 366,
-  [SMALL_STATE(23)] = 382,
-  [SMALL_STATE(24)] = 395,
-  [SMALL_STATE(25)] = 402,
-  [SMALL_STATE(26)] = 415,
-  [SMALL_STATE(27)] = 428,
-  [SMALL_STATE(28)] = 434,
-  [SMALL_STATE(29)] = 442,
-  [SMALL_STATE(30)] = 446,
+  [SMALL_STATE(5)] = 26,
+  [SMALL_STATE(6)] = 52,
+  [SMALL_STATE(7)] = 71,
+  [SMALL_STATE(8)] = 90,
+  [SMALL_STATE(9)] = 109,
+  [SMALL_STATE(10)] = 128,
+  [SMALL_STATE(11)] = 147,
+  [SMALL_STATE(12)] = 166,
+  [SMALL_STATE(13)] = 185,
+  [SMALL_STATE(14)] = 204,
+  [SMALL_STATE(15)] = 226,
+  [SMALL_STATE(16)] = 247,
+  [SMALL_STATE(17)] = 266,
+  [SMALL_STATE(18)] = 285,
+  [SMALL_STATE(19)] = 303,
+  [SMALL_STATE(20)] = 321,
+  [SMALL_STATE(21)] = 340,
+  [SMALL_STATE(22)] = 356,
+  [SMALL_STATE(23)] = 372,
+  [SMALL_STATE(24)] = 385,
+  [SMALL_STATE(25)] = 392,
+  [SMALL_STATE(26)] = 405,
+  [SMALL_STATE(27)] = 418,
+  [SMALL_STATE(28)] = 424,
+  [SMALL_STATE(29)] = 432,
+  [SMALL_STATE(30)] = 436,
 };
 
 static const TSParseActionEntry ts_parse_actions[] = {
@@ -1333,7 +1257,7 @@ TS_PUBLIC const TSLanguage *tree_sitter_embedded_template(void) {
     .metadata = {
       .major_version = 0,
       .minor_version = 26,
-      .patch_version = 0,
+      .patch_version = 1,
     },
   };
   return &language;

@@ -16,15 +16,15 @@ module.exports = grammar({
     template: ($) =>
       repeat(choice($.directive, $.output_directive, $.comment_directive, $.graphql_directive, $.content)),
 
-    // Strings are lexed so that a `#` inside one is not taken for a comment. `%` stays out of them: `%>` closes the
-    // directive even inside a string. An escaped quote is not part of one either, so that an unterminated string is
-    // scanned only as far as the next quote.
+    // Strings are lexed so that a `#` inside one is not taken for a comment. A `%` before `>` stays out of them: `%>`
+    // closes the directive even inside a string. An escaped quote is not part of one either, so that an unterminated
+    // string is scanned only as far as the next quote.
     code: ($) =>
       repeat1(
         choice(
           /[^%=_#"'-]+|[%=_#"'-]/,
-          token(seq('"', /([^"\\\n%]|\\[^\n%"])*/, '"')),
-          token(seq("'", /([^'\\\n%]|\\[^\n%'])*/, "'")),
+          token(seq('"', /([^"\\\n%]|\\[^\n%"]|%+[^%>"\\\n])*%*/, '"')),
+          token(seq("'", /([^'\\\n%]|\\[^\n%']|%+[^%>'\\\n])*%*/, "'")),
           alias($._line_comment, $.comment),
           "%%>",
         ),
@@ -42,7 +42,7 @@ module.exports = grammar({
     directive: ($) => seq(choice("<%", "<%_", "<%|", "<%~"), optional($.code), choice("%>", "-%>", "_%>")),
 
     output_directive: ($) =>
-      seq(choice("<%=", "<%==", "<%|=", "<%|==", "<%-", "xyz"), optional($.code), choice("%>", "-%>", "=%>", "_%>")),
+      seq(choice("<%=", "<%==", "<%|=", "<%|==", "<%-"), optional($.code), choice("%>", "-%>", "=%>", "_%>")),
 
     comment_directive: ($) => seq("<%#", optional(alias($._comment_body, $.comment)), "%>"),
 
